@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Radio Station</title>
+  <style>
+    body{font-family:Arial;background:#111;color:#eee;text-align:center;padding-top:10vh}
+    #player{width:90%;max-width:400px;margin:auto}
+    button{width:100%;padding:1em;font-size:1.2em}
+    #meta{margin-top:1em}
+  </style>
+</head>
+<body>
+  <h1>🎧 Radio Station</h1>
+  <div id="player">
+    <audio id="audio" controls preload="none">
+      <source src="${window.location.protocol}//${window.location.hostname}:8000/radio.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio HTML5.
+    </audio>
+  </div>
+  <div id="meta">Cargando metadatos...</div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+    const socket = io('${window.location.protocol}//${window.location.hostname}:4000');
+    socket.on('now', (track) => {
+      document.getElementById('meta').innerText =
+        `${track.artist} – ${track.title}`;
+    });
+    socket.on('listeners', n =>
+      document.getElementById('meta').innerText += `  (${n} listeners)`);
+  </script>
+</body>
+</html>
