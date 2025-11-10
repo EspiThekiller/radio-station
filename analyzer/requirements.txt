@@ -1,5 +1,9 @@
+fastapi==0.111
+uvicorn[standard]
+
 librosa==0.10.1
 essentia-tensorflow>=2.1b6.dev1034,<2.2
 mutagen==1.47
 musicbrainzngs==0.7.1
 requests==2.31
+pyacoustid
