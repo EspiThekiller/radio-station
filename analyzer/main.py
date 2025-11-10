@@ -3,7 +3,7 @@ import os, sys, sqlite3, json, logging
 from pathlib import Path
 import librosa, mutagen, musicbrainzngs as mb
 from essentia.standard import MonoLoader, KeyExtractor, Danceability, Energy
-import pyacoustid as acoustid
+import acoustid
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -19,13 +19,6 @@ class Resp(BaseModel):
     
 @app.post("/scan", response_model=Resp)
 def scan():
-    # lanza el scanner que ya tienes
-    proc = subprocess.run(
-        ["python3", "/app/analyze_dir.py", MUSIC_DIR],
-        capture_output=True,
-        text=True
-    )
-    
     db = sqlite3.connect(DB_FILE, isolation_level=None)
     db.execute('''INSERT OR IGNORE INTO config(key,value) VALUES('scan_running','1')''')
 
@@ -52,6 +45,7 @@ def scan():
                             int(bpm), key+scale, float(energy), float(dance),
                             int(mf.info.length), fprint))
             except Exception as e:
+                print(str(e))
                 return {"msg": "Scanner failed", "code": str(e)}
     db.execute('UPDATE config SET value=0 WHERE key=''scan_running''')
     return {"msg": "Scan finished", "code": 0}

@@ -11,6 +11,10 @@
   <listen-socket>
     <port>8000</port>
   </listen-socket>
+  <logging>
+    <accesslog>/usr/local/espi/docker/radio/icecast/logs/access.log</accesslog>
+    <errorlog>/usr/local/espi/docker/radio/icecast/logs/error.log</errorlog>
+  </logging>
   <http-headers>
     <header name="Access-Control-Allow-Origin" value="*" />
   </http-headers>

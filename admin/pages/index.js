@@ -7,9 +7,14 @@ export default function Admin() {
   const [top, setTop] = useState([]);
   const [now, setNow] = useState({});
   const [listeners, setListeners] = useState(0);
+  
+  const host = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
+  const proto = typeof window !== 'undefined' && window.location.protocol === 'https:' ? 'https' : 'http';
+  const port = 4000;
 
   useEffect(() => {
-	const socket = io(`${process.env.PUBLIC_PROTO}://${process.env.PUBLIC_HOST}:${process.env.API_PORT}`);
+  	console.log(${process.env});
+	const socket = io(`${proto}://${host}:${port}`);
     socket.on('now', setNow);
     socket.on('listeners', setListeners);
     loadData();
@@ -18,12 +23,12 @@ export default function Admin() {
 
   const loadData = async () => {
     const [t, tp] = await Promise.all([
-      axios.get(`${process.env.PUBLIC_PROTO}://${process.env.PUBLIC_HOST}:${process.env.API_PORT}/tracks`),
-      axios.get(`${process.env.PUBLIC_PROTO}://${process.env.PUBLIC_HOST}:${process.env.API_PORT}/top?days=7`)
+      axios.get(`${proto}://${host}:${port}/tracks`),
+      axios.get(`${proto}://${host}:${port}/top?days=7`)
     ]);
     setTracks(t.data); setTop(tp.data);
   };
-  const scan = () => axios.post(`${process.env.PUBLIC_PROTO}://${process.env.PUBLIC_HOST}:${process.env.API_PORT}/scan`).then(() => alert('Scan started'));
+  const scan = () => axios.post(`${proto}://${host}:${port}/scan`).then(() => alert('Scan started'));
 
   return (
     <div style={{ fontFamily: 'Arial', margin: 40 }}>

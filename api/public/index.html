@@ -22,7 +22,15 @@
 
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <script>
-    const socket = io('${window.location.protocol}//${window.location.hostname}:4000');
+    const host = window.location.hostname;
+    const proto = window.location.protocol === 'https:' ? 'https:' : 'http:';
+
+    // Audio stream
+    document.getElementById('mp3src').src =
+      `${proto}//${host}:8000/radio.mp3`;
+
+    // Socket.io
+    const socket = io(`${proto}//${host}:4000`);
     socket.on('now', (track) => {
       document.getElementById('meta').innerText =
         `${track.artist} – ${track.title}`;
